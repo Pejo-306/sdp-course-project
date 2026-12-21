@@ -1,0 +1,48 @@
+{
+  "config": {
+    "orders": 10000,
+    "statuses": 35000,
+    "customers_cdc_rows": 2500,
+    "batches": 3,
+    "cutoff_date": "2021-12-26",
+    "days": 30,
+    "seed": 42,
+    "insert_label": "NEW"
+  },
+  "orders": {
+    "rows": 10000,
+    "bad_notifications": 200,
+    "old_order_timestamp": 150,
+    "expected_orders_silver_rows": 9850,
+    "expected_gold_orders_by_date_rows": 30
+  },
+  "status": {
+    "rows": 35000,
+    "bad_status_label": 700,
+    "old_status_timestamp": 350,
+    "natural_labels_outside_valid_list": 1660,
+    "expected_status_silver_rows": 34650,
+    "expected_status_silver_warnings_valid_order_status": 2344,
+    "warnings_valid_order_status_if_counted_on_all_rows": 2360,
+    "expected_full_order_info_rows": 34112,
+    "expected_delivered_orders_rows": 5436,
+    "expected_canceled_orders_rows": 656
+  },
+  "customers": {
+    "null_operation": 12,
+    "null_name": 12,
+    "bad_email": 24,
+    "null_address": 12,
+    "rows": 2500,
+    "insert": 2000,
+    "update": 450,
+    "delete": 50,
+    "expected_clean_rows": 2440,
+    "expected_scd1_rows": 1917
+  },
+  "notes": [
+    "Counts are what the generator expects the pipelines from the README to produce.",
+    "Warnings: orders.bad_notifications, status.expected_status_silver_warnings_valid_order_status.",
+    "Dropped rows: orders.old_order_timestamp, status.old_status_timestamp, customers null_*/bad_email."
+  ]
+}
