@@ -1,0 +1,23 @@
+resources:
+  schemas:
+    bronze:
+      name: ${var.bronze_schema}
+      catalog_name: ${var.catalog}
+      comment: Raw data ingested from source JSON files
+    silver:
+      name: ${var.silver_schema}
+      catalog_name: ${var.catalog}
+      comment: Cleansed and validated data
+    gold:
+      name: ${var.gold_schema}
+      catalog_name: ${var.catalog}
+      comment: Materialized views from cleansed data
+
+  volumes:
+    source:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.bronze.name}
+      name: source
+      volume_type: MANAGED
+      comment: Raw JSON files for the course project
+

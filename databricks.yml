@@ -1,0 +1,32 @@
+# This is a Declarative Automation Bundle definition for sdp_course_project.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: sdp_course_project
+  uuid: 17279177-1a1d-4f19-aa07-c6d9c9725ab3
+
+include:
+  - resources/*.yml
+
+variables:
+  catalog:
+    default: sdp_course_project
+  bronze_schema:
+    default: bronze
+    description: equivalent to course's sdp_1_bronze
+  silver_schema:
+    default: silver 
+    description: equivalent to course's sdp_2_silver
+  gold_schema:
+    default: gold
+    description: equivalent to course's sdp_3_gold
+
+targets:
+  dev:
+    # [N/A] The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    # mode: development
+    default: true
+    workspace:
+      host: https://dbc-3f924558-d62b.cloud.databricks.com?w=7474652448101869
