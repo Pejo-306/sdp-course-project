@@ -1,0 +1,16 @@
+resources:
+  pipelines:
+    status_pipeline:
+      name: status_pipeline
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.silver.name}                                    # Default schema (our SQL uses qualified names anyway)
+      serverless: true
+      libraries:
+        - glob:
+            include: ../src/status_pipeline/**
+      configuration:
+        source: /Volumes/${var.catalog}/${resources.schemas.bronze.name}/source   # Read as ${source} in SQL
+      event_log:                                                                  # Publish this pipeline's event log as a table
+        catalog: ${var.catalog}
+        schema: ${resources.schemas.bronze.name}
+        name: event_log_status
